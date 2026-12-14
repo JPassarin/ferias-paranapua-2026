@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#245b49">
+<title>Férias 2026/2027 — Paranapuã</title>
+<style>
+:root {
+  --green:#245b49; --light:#edf4ef; --gold:#d5a84b;
+  --ink:#26352e; --muted:#68766e; --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:#f3f5f2; color:var(--ink);
+  font-family:Arial,sans-serif; line-height:1.5;
+}
+header {
+  background:var(--green); color:white; padding:28px 18px 22px;
+}
+header h1 { margin:0 0 6px; font-size:25px; }
+header p { margin:0; opacity:.9; }
+nav {
+  display:flex; overflow-x:auto; gap:8px; padding:12px;
+  background:white; position:sticky; top:0; z-index:5;
+  box-shadow:0 2px 6px #0001;
+}
+nav button {
+  border:0; border-radius:20px; padding:10px 15px;
+  background:var(--light); color:var(--green);
+  font-weight:bold; white-space:nowrap;
+}
+nav button.active { background:var(--green); color:white; }
+main { max-width:760px; margin:auto; padding:16px; }
+section { display:none; }
+section.active { display:block; }
+h2 { color:var(--green); font-size:21px; }
+.card {
+  background:white; border-radius:14px; padding:16px;
+  margin:12px 0; box-shadow:0 2px 8px #0000000b;
+}
+.card h3 { margin:0 0 8px; color:var(--green); }
+.date { color:var(--muted); font-size:13px; font-weight:bold; }
+.item {
+  display:flex; gap:10px; padding:10px 0;
+  border-bottom:1px solid #edf0ed;
+}
+.item:last-child { border-bottom:0; }
+.item input { width:19px; height:19px; accent-color:var(--green); flex-shrink:0; }
+.item.done span { text-decoration:line-through; color:#849087; }
+.time { font-weight:bold; color:var(--green); min-width:100px; }
+a.map {
+  display:inline-block; margin-top:8px; padding:8px 12px;
+  border-radius:8px; background:var(--light);
+  color:var(--green); text-decoration:none; font-weight:bold;
+}
+.small { color:var(--muted); font-size:13px; }
+select {
+  padding:10px; border:1px solid #ccd8d0; border-radius:8px;
+  background:white; font-size:15px; max-width:100%;
+}
+footer { text-align:center; color:var(--muted); padding:25px; font-size:12px; }
+.highlight { border-left:4px solid var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Férias 2026/2027</h1>
+  <p>Paranapuã e região · 23 de dezembro a 4 de janeiro</p>
+</header>
+
+<nav>
+  <button class="active" data-tab="inicio">Início</button>
+  <button data-tab="programacao">Programação</button>
+  <button data-tab="passeios">Passeios</button>
+  <button data-tab="informacoes">Informações</button>
+</nav>
+
+<main>
+<section id="inicio" class="active">
+  <div class="card highlight">
+    <h2>Boas férias!</h2>
+    <p>Um roteiro para aproveitar os dias de descanso, os encontros em família e os passeios pela região de Paranapuã.</p>
+    <p><strong>Período:</strong> 23/12/2026 a 04/01/2027</p>
+    <p><strong>Hospedagem:</strong> Paranapuã – SP</p>
+  </div>
+  <div class="card">
+    <h3>Resumo da viagem</h3>
+    <p>24/12 · Viagem de ida</p>
+    <p>24/12 · Ceia de Natal</p>
+    <p>25/12 · Almoço de Natal</p>
+    <p>26 e 30/12 · Náutico</p>
+    <p>27/12 · Urânia</p>
+    <p>28/12 · Jales</p>
+    <p>31/12 · Virada do Ano (opcional)</p>
+    <p>01/01 · Almoço de Ano Novo</p>
+    <p>02/01 · Santa Fé do Sul</p>
+    <p>03 ou 04/01 · Retorno</p>
+  </div>
+  <div class="card">
+    <h3>Progresso da programação</h3>
+    <p id="progress">0 atividades concluídas</p>
+    <div style="height:10px;background:#e7eee9;border-radius:10px;overflow:hidden">
+      <div id="bar" style="height:100%;width:0;background:#398365"></div>
+    </div>
+    <p class="small">Marque as atividades concluídas na programação. O progresso fica salvo neste aparelho.</p>
+  </div>
+</section>
+
+<section id="programacao">
+  <h2>Programação dia a dia</h2>
+  <p class="small">Marque cada atividade conforme for realizando.</p>
+  <div id="days"></div>
+</section>
+
+<section id="passeios">
+  <h2>Passeios e destinos</h2>
+  <div class="card">
+    <h3>Urânia — 27/12</h3>
+    <p>Borboletário Municipal e Cristo Redentor. Aproximadamente 18 km de Paranapuã.</p>
+    <p class="small">O Borboletário exige agendamento. Funcionamento divulgado: quarta a domingo, das 9h às 11h e das 13h às 16h. Não funciona em feriados. Confirmar antes da visita.</p>
+    <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Borboletario+Municipal+Urania+SP">Ver no Google Maps</a>
+  </div>
+  <div class="card">
+    <h3>Jales — 28/12</h3>
+    <p>Bosque Municipal, Praça Euphly Jalles e lanche na cidade. Aproximadamente 23–24 km de Paranapuã.</p>
+    <p class="small">Horários do Bosque devem ser confirmados, especialmente por causa do período de festas.</p>
+    <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Bosque+Municipal+Jales+SP">Ver Bosque no mapa</a>
+  </div>
+  <div class="card">
+    <h3>Santa Fé do Sul — 31/12 (opcional)</h3>
+    <p>Programação de Natal e Réveillon, com Rua Gastronômica e Show da Virada, conforme divulgação do evento. Confirmar programação oficial.</p>
+    <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Santa+Fe+do+Sul+SP">Ver no Google Maps</a>
+  </div>
+  <div class="card">
+    <h3>Santa Fé do Sul — 02/01</h3>
+    <p>Aquário Municipal, Museu a Céu Aberto e Parque Ecoturístico das Águas Claras. Aproximadamente 50–55 km de Paranapuã.</p>
+    <p class="small">Confirmar o funcionamento do Aquário e do Museu durante o período de festas. O Parque tem estrutura de lazer e praia de água doce.</p>
+    <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Parque+Ecoturistico+Aguas+Claras+Santa+Fe+do+Sul">Ver Parque no mapa</a>
+  </div>
+  <div class="card">
+    <h3>Santa Albertina — 03/01 (opcional)</h3>
+    <p>Prainha Municipal, caso o retorno seja realizado no dia 04/01.</p>
+    <p class="small">Aproximadamente 20 km de Paranapuã. Confirmar condições de acesso e funcionamento.</p>
+    <a class="map" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Prainha+Municipal+Santa+Albertina+SP">Ver no Google Maps</a>
+  </div>
+</section>
+
+<section id="informacoes">
+  <h2>Informações da viagem</h2>
+  <div class="card">
+    <h3>Viagem de ida</h3>
+    <p>24/12/2026 · Duração estimada: 8 horas.</p>
+    <p>Saída sugerida: 06h · Chegada estimada: 14h.</p>
+    <p class="small">Horários estimados, sujeitos às condições da estrada e às paradas.</p>
+  </div>
+  <div class="card">
+    <h3>Escolha do retorno</h3>
+    <p>Selecione a opção desejada:</p>
+    <select id="returnChoice">
+      <option value="03">Retornar em 03/01/2027</option>
+      <option value="04">Retornar em 04/01/2027</option>
+    </select>
+    <div id="returnInfo"></div>
+  </div>
+  <div class="card">
+    <h3>Observações importantes</h3>
+    <ul>
+      <li>Almoços e dias de Náutico reservados para o dia inteiro.</li>
+      <li>Confirmar horários e funcionamento dos atrativos antes de sair.</li>
+      <li>Verificar condições de trânsito e previsão do tempo.</li>
+      <li>Os links de mapas exigem conexão com a internet.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Checklist geral</h3>
+    <div id="packing">
+      <label class="item"><input type="checkbox" data-pack="roupas"><span>Roupas e calçados</span></label>
+      <label class="item"><input type="checkbox" data-pack="documentos"><span>Documentos pessoais</span></label>
+      <label class="item"><input type="checkbox" data-pack="higiene"><span>Itens de higiene pessoal</span></label>
+      <label class="item"><input type="checkbox" data-pack="carregadores"><span>Celulares e carregadores</span></label>
+      <label class="item"><input type="checkbox" data-pack="medicamentos"><span>Medicamentos e itens pessoais</span></label>
+      <label class="item"><input type="checkbox" data-pack="veiculo"><span>Revisão do veículo</span></label>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>Férias 2026/2027 · Paranapuã e região</footer>
+
+<script>
+const days = [
+ {date:"23/12/2026",title:"Quarta-feira · Último dia de trabalho",items:[
+  ["Durante o dia","Último dia de trabalho."],
+  ["À noite","Organizar malas e preparar a viagem."]
+ ]},
+ {date:"24/12/2026",title:"Quinta-feira · Viagem e Natal",items:[
+  ["06h","Saída para Paranapuã."],
+  ["14h","Chegada estimada e acomodação."],
+  ["Tarde","Descanso e organização."],
+  ["20h","Ceia de Natal na casa da Ju e do Fernando."]
+ ]},
+ {date:"25/12/2026",title:"Sexta-feira · Natal",items:[
+  ["Dia inteiro","Almoço de Natal e confraternização."]
+ ]},
+ {date:"26/12/2026",title:"Sábado · Náutico",items:[
+  ["Dia inteiro","Dia reservado para o Náutico."]
+ ]},
+ {date:"27/12/2026",title:"Domingo · Urânia",items:[
+  ["Manhã","Visita ao Borboletário Municipal (mediante agendamento)."],
+  ["Depois","Cristo Redentor de Urânia."],
+  ["Tarde","Retorno e descanso."]
+ ]},
+ {date:"28/12/2026",title:"Segunda-feira · Jales",items:[
+  ["12h","Almoço."],
+  ["13h15","Saída para Jales."],
+  ["14h–15h30","Bosque Municipal."],
+  ["16h–17h30","Praça Euphly Jalles."],
+  ["18h–19h30","Lanche em Jales."],
+  ["20h","Retorno para Paranapuã."]
+ ]},
+ {date:"29/12/2026",title:"Terça-feira · Dia livre",items:[
+  ["Livre","Descanso, convivência e atividades espontâneas."]
+ ]},
+ {date:"30/12/2026",title:"Quarta-feira · Náutico",items:[
+  ["Dia inteiro","Dia reservado para o Náutico."]
+ ]},
+ {date:"31/12/2026",title:"Quinta-feira · Réveillon",items:[
+  ["Durante o dia","Tempo livre e preparação para a noite."],
+  ["20h","Rua Gastronômica em Santa Fé do Sul (opcional)."],
+  ["22h","Show da Virada (opcional)."]
+ ]},
+ {date:"01/01/2027",title:"Sexta-feira · Ano Novo",items:[
+  ["Dia inteiro","Almoço de Ano Novo e confraternização."]
+ ]},
+ {date:"02/01/2027",title:"Sábado · Santa Fé do Sul",items:[
+  ["09h–10h30","Aquário Municipal."],
+  ["10h30–11h","Museu a Céu Aberto."],
+  ["11h–13h","Almoço e intervalo."],
+  ["13h–16h30","Parque Ecoturístico das Águas Claras."],
+  ["17h","Retorno para Paranapuã."]
+ ]},
+ {date:"03/01/2027",title:"Domingo · Retorno ou passeio",items:[
+  ["Opção A · 07h","Retorno para casa (viagem estimada de 8 horas)."],
+  ["Opção B · 08h–13h","Prainha Municipal de Santa Albertina."],
+  ["Opção B · 04/01","Retorno no dia seguinte."]
+ ]},
+ {date:"04/01/2027",title:"Segunda-feira · Retorno ou descanso",items:[
+  ["Opção A","Dia de descanso em casa."],
+  ["Opção B · 07h","Saída para retorno (viagem estimada de 8 horas)."],
+  ["15h","Chegada estimada."]
+ ]}
+];
+
+const daysEl = document.getElementById("days");
+days.forEach((day,di)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`<div class="date">${day.date}</div><h3>${day.title}</h3>`;
+ day.items.forEach((item,ii)=>{
+  const key=`day-${di}-${ii}`;
+  const row=document.createElement("label");
+  row.className="item";
+  row.innerHTML=`<input type="checkbox" data-key="${key}"><span><span class="time">${item[0]}</span> ${item[1]}</span>`;
+  card.appendChild(row);
+ });
+ daysEl.appendChild(card);
+});
+
+function loadChecks(){
+ document.querySelectorAll("[data-key]").forEach(el=>{
+  el.checked=localStorage.getItem(el.dataset.key)==="1";
+  el.closest(".item").classList.toggle("done",el.checked);
+  el.addEventListener("change",()=>{
+   localStorage.setItem(el.dataset.key,el.checked?"1":"0");
+   el.closest(".item").classList.toggle("done",el.checked);
+   updateProgress();
+  });
+ });
+ document.querySelectorAll("[data-pack]").forEach(el=>{
+  el.checked=localStorage.getItem("pack-"+el.dataset.pack)==="1";
+  el.addEventListener("change",()=>{
+   localStorage.setItem("pack-"+el.dataset.pack,el.checked?"1":"0");
+  });
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const all=[...document.querySelectorAll("[data-key]")];
+ const done=all.filter(el=>el.checked).length;
+ document.getElementById("progress").textContent=`${done} de ${all.length} atividades concluídas`;
+ document.getElementById("bar").style.width=(all.length?done/all.length*100:0)+"%";
+}
+loadChecks();
+
+document.querySelectorAll("nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.tab).classList.add("active");
+  window.scrollTo(0,0);
+ });
+});
+
+const choice=document.getElementById("returnChoice");
+const info=document.getElementById("returnInfo");
+choice.value=localStorage.getItem("returnChoice")||"03";
+function showReturn(){
+ localStorage.setItem("returnChoice",choice.value);
+ info.innerHTML=choice.value==="03"
+ ? "<p><strong>Opção A:</strong> saída em 03/01 às 07h, chegada estimada às 15h. Dia 04/01 livre para descanso.</p>"
+ : "<p><strong>Opção B:</strong> passeio à Prainha de Santa Albertina em 03/01. Retorno em 04/01, saída às 07h e chegada estimada às 15h.</p>";
+}
+choice.addEventListener("change",showReturn);
+showReturn();
+</script>
+</body>
+</html>
