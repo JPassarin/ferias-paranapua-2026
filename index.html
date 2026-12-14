@@ -7,60 +7,172 @@
 <title>Férias 2026/2027 — Paranapuã</title>
 <style>
 :root {
-  --green:#245b49; --light:#edf4ef; --gold:#d5a84b;
-  --ink:#26352e; --muted:#68766e; --white:#fff;
+  --green:#174d40;
+  --green2:#28745f;
+  --aqua:#d9eee8;
+  --sand:#f3ead9;
+  --gold:#d9ad59;
+  --ink:#263a33;
+  --muted:#738078;
+  --white:#fff;
 }
 * { box-sizing:border-box; }
 body {
-  margin:0; background:#f3f5f2; color:var(--ink);
-  font-family:Arial,sans-serif; line-height:1.5;
+  margin:0;
+  background:#f3f6f2;
+  color:var(--ink);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
 }
 header {
-  background:var(--green); color:white; padding:28px 18px 22px;
+  background:linear-gradient(135deg,#174d40,#28745f);
+  color:white;
+  padding:36px 20px 30px;
+  border-radius:0 0 26px 26px;
+  box-shadow:0 5px 18px #174d4025;
 }
-header h1 { margin:0 0 6px; font-size:25px; }
-header p { margin:0; opacity:.9; }
+header h1 {
+  margin:0 0 8px;
+  font-size:28px;
+  letter-spacing:-.5px;
+}
+header p {
+  margin:0;
+  opacity:.9;
+  font-size:14px;
+}
 nav {
-  display:flex; overflow-x:auto; gap:8px; padding:12px;
-  background:white; position:sticky; top:0; z-index:5;
-  box-shadow:0 2px 6px #0001;
+  display:flex;
+  overflow-x:auto;
+  gap:8px;
+  padding:13px 12px;
+  background:#ffffffed;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 3px 12px #0000000b;
+  backdrop-filter:blur(10px);
 }
 nav button {
-  border:0; border-radius:20px; padding:10px 15px;
-  background:var(--light); color:var(--green);
-  font-weight:bold; white-space:nowrap;
+  border:0;
+  border-radius:22px;
+  padding:11px 17px;
+  background:var(--aqua);
+  color:var(--green);
+  font-weight:bold;
+  font-size:13px;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:.2s;
 }
-nav button.active { background:var(--green); color:white; }
-main { max-width:760px; margin:auto; padding:16px; }
+nav button.active {
+  background:var(--green);
+  color:white;
+  box-shadow:0 3px 8px #174d4030;
+}
+main {
+  max-width:760px;
+  margin:auto;
+  padding:18px 15px;
+}
 section { display:none; }
 section.active { display:block; }
-h2 { color:var(--green); font-size:21px; }
-.card {
-  background:white; border-radius:14px; padding:16px;
-  margin:12px 0; box-shadow:0 2px 8px #0000000b;
+h2 {
+  color:var(--green);
+  font-size:23px;
+  margin:12px 0 16px;
 }
-.card h3 { margin:0 0 8px; color:var(--green); }
-.date { color:var(--muted); font-size:13px; font-weight:bold; }
+.card {
+  background:white;
+  border-radius:17px;
+  padding:19px;
+  margin:14px 0;
+  box-shadow:0 4px 15px #263a330d;
+  border:1px solid #e9eee9;
+}
+.card h3 {
+  margin:0 0 10px;
+  color:var(--green);
+  font-size:18px;
+}
+.card p { margin:8px 0; }
+.date {
+  color:var(--green2);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
 .item {
-  display:flex; gap:10px; padding:10px 0;
-  border-bottom:1px solid #edf0ed;
+  display:flex;
+  gap:11px;
+  padding:12px 0;
+  border-bottom:1px solid #edf1ed;
+  align-items:flex-start;
 }
 .item:last-child { border-bottom:0; }
-.item input { width:19px; height:19px; accent-color:var(--green); flex-shrink:0; }
-.item.done span { text-decoration:line-through; color:#849087; }
-.time { font-weight:bold; color:var(--green); min-width:100px; }
+.item input {
+  width:19px;
+  height:19px;
+  margin-top:3px;
+  accent-color:var(--green2);
+  flex-shrink:0;
+}
+.item.done span {
+  text-decoration:line-through;
+  color:#849087;
+}
+.time {
+  font-weight:bold;
+  color:var(--green2);
+  display:inline-block;
+  min-width:100px;
+}
+.small {
+  color:var(--muted);
+  font-size:13px;
+}
 a.map {
-  display:inline-block; margin-top:8px; padding:8px 12px;
-  border-radius:8px; background:var(--light);
-  color:var(--green); text-decoration:none; font-weight:bold;
+  display:inline-block;
+  margin-top:10px;
+  padding:10px 15px;
+  border-radius:10px;
+  background:var(--aqua);
+  color:var(--green);
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
 }
-.small { color:var(--muted); font-size:13px; }
+a.map:active { transform:scale(.98); }
 select {
-  padding:10px; border:1px solid #ccd8d0; border-radius:8px;
-  background:white; font-size:15px; max-width:100%;
+  padding:12px;
+  border:1px solid #ccdcd3;
+  border-radius:10px;
+  background:white;
+  font-size:15px;
+  color:var(--ink);
+  max-width:100%;
 }
-footer { text-align:center; color:var(--muted); padding:25px; font-size:12px; }
-.highlight { border-left:4px solid var(--gold); }
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 15px;
+  font-size:12px;
+}
+.highlight {
+  border-left:5px solid var(--gold);
+  background:linear-gradient(135deg,#fff,#f8fbf7);
+}
+#bar {
+  transition:width .4s ease;
+}
+@media(max-width:480px) {
+  header { padding:30px 18px 25px; }
+  header h1 { font-size:25px; }
+  main { padding:13px 12px; }
+  .card { padding:16px; }
+  .time { min-width:88px; }
+}
 </style>
 </head>
 <body>
