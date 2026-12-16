@@ -531,9 +531,11 @@ document.querySelectorAll("nav button").forEach(btn=>{
 
 const info=document.getElementById("returnInfo");
 
-info.innerHTML=
- "<p><strong>Retorno confirmado para 04/01/2027:</strong> " +
- "saída de Paranapuã às 07h, com chegada estimada em casa às 15h.</p>";
+if (info) {
+  info.innerHTML=
+   "<p><strong>Retorno confirmado para 04/01/2027:</strong> " +
+   "saída de Paranapuã às 07h, com chegada estimada em casa às 15h.</p>";
+}
 // Mensagem automática da temporada de férias
 const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
