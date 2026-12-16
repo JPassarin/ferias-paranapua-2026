@@ -6,6 +6,62 @@
 <meta name="theme-color" content="#245b49">
 <title>Férias 2026/2027 — Paranapuã</title>
 <style>
+  /* Resumo visual da viagem */
+.resumo-viagem {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.resumo-dia {
+  background: #f4f7f5;
+  border: 1px solid #e0e9e3;
+  border-radius: 12px;
+  padding: 13px;
+  min-width: 0;
+}
+
+.resumo-data {
+  display: inline-block;
+  background: var(--green2);
+  color: white;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.resumo-dia h4 {
+  margin: 0 0 7px;
+  color: var(--green);
+  font-size: 15px;
+}
+
+.resumo-dia p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #53645a;
+}
+
+@media (max-width: 600px) {
+  .resumo-viagem {
+    grid-template-columns: 1fr;
+  }
+}
+  .contador-ferias {
+  background: #f0f5f2;
+  border: 1px solid #d5e5dc;
+  border-radius: 10px;
+  padding: 12px 15px;
+  color: var(--green);
+  font-weight: bold;
+  text-align: center;
+  margin: 12px 0;
+  font-size: 16px;
+}
 .mensagem-ferias {
   color: var(--green);
   background: #e5f2eb;
@@ -274,23 +330,16 @@ footer {
   <p>Um roteiro para aproveitar os dias de descanso, os encontros em família e os passeios pela região dos Grandes Lagos.</p>
 
   <p id="mensagem-ferias" class="mensagem-ferias"></p>
+  <p id="contador-ferias" class="contador-ferias"></p>
 
   <p><strong>Período:</strong> 23/12/2026 a 04/01/2027</p>
   <p><strong>Hospedagem:</strong> Paranapuã – SP</p>
 </div>
   <div class="card">
     <h3>Resumo da viagem</h3>
-    <p>24/12 · Viagem de ida</p>
-    <p>24/12 · Ceia de Natal</p>
-    <p>25/12 · Almoço de Natal</p>
-    <p>26 e 30/12 · Náutico</p>
-    <p>27/12 · Urânia</p>
-    <p>28/12 · Jales</p>
-    <p>31/12 · Virada do Ano (opcional)</p>
-    <p>01/01 · Almoço de Ano Novo</p>
-    <p>02/01 · Santa Fé do Sul</p>
-    <p>03 ou 04/01 · Retorno</p>
-  </div>
+    <p class="small">Uma visão geral dos dias da nossa temporada de férias.</p>
+      <div id="resumo-viagem" class="resumo-viagem"></div>
+</div>
   <div class="card">
     <h3>Progresso da programação</h3>
     <p id="progress">0 atividades concluídas</p>
@@ -490,7 +539,33 @@ const days = [
   ["15h","Chegada estimada em casa."]
  ]}
 ];
+// Montagem automática do Resumo da viagem
+const resumoEl = document.getElementById("resumo-viagem");
 
+if (resumoEl) {
+  days.forEach(day => {
+    const resumoDia = document.createElement("div");
+    resumoDia.className = "resumo-dia";
+
+    const data = document.createElement("div");
+    data.className = "resumo-data";
+    data.textContent = day.date;
+
+    const titulo = document.createElement("h4");
+    titulo.textContent = day.title;
+
+    const atividades = document.createElement("p");
+    atividades.textContent = day.items
+      .map(item => item[1])
+      .join(" · ");
+
+    resumoDia.appendChild(data);
+    resumoDia.appendChild(titulo);
+    resumoDia.appendChild(atividades);
+
+    resumoEl.appendChild(resumoDia);
+  });
+}
 const daysEl = document.getElementById("days");
 days.forEach((day,di)=>{
  const card=document.createElement("div");
@@ -568,6 +643,21 @@ if (hoje < inicioFerias) {
 } else {
   mensagemFerias.textContent =
     "Temporada de férias concluída! Que venham as próximas recordações!";
+}
+// Contador regressivo para o início das férias
+const contadorFerias = document.getElementById("contador-ferias");
+
+if (hoje < inicioFerias) {
+  const diasRestantes = Math.ceil(
+    (inicioFerias - hoje) / (1000 * 60 * 60 * 24)
+  );
+
+  contadorFerias.textContent =
+    diasRestantes === 1
+      ? "Falta apenas 1 dia para começar a temporada de férias!"
+      : `Faltam ${diasRestantes} dias para começar a temporada de férias!`;
+} else {
+  contadorFerias.style.display = "none";
 }
 </script>
 </body>
