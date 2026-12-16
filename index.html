@@ -6,6 +6,47 @@
 <meta name="theme-color" content="#245b49">
 <title>Férias 2026/2027 — Paranapuã</title>
 <style>
+/* Cards ilustrados dos passeios */
+.tour-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tour-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tour-content {
+  padding: 18px;
+}
+
+.tour-content h3 {
+  margin: 5px 0 8px;
+  font-size: 19px;
+}
+
+.tour-distance {
+  color: var(--green2);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.tour-content p {
+  margin: 9px 0;
+}
+
+.tour-content a.map {
+  margin-top: 12px;
+}
+
+@media(max-width:480px) {
+  .tour-card img {
+    aspect-ratio: 4 / 3;
+  }
+}
 :root {
   --green:#174d40;
   --green2:#28745f;
