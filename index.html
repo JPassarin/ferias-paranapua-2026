@@ -502,17 +502,11 @@ document.querySelectorAll("nav button").forEach(btn=>{
  });
 });
 
-const choice=document.getElementById("returnChoice");
 const info=document.getElementById("returnInfo");
-choice.value=localStorage.getItem("returnChoice")||"03";
-function showReturn(){
- localStorage.setItem("returnChoice",choice.value);
- info.innerHTML=choice.value==="03"
- ? "<p><strong>Opção A:</strong> saída em 03/01 às 07h, chegada estimada às 15h. Dia 04/01 livre para descanso.</p>"
- : "<p><strong>Opção B:</strong> passeio à Prainha de Santa Albertina em 03/01. Retorno em 04/01, saída às 07h e chegada estimada às 15h.</p>";
-}
-choice.addEventListener("change",showReturn);
-showReturn();
+
+info.innerHTML=
+ "<p><strong>Retorno confirmado para 04/01/2027:</strong> " +
+ "saída de Paranapuã às 07h, com chegada estimada em casa às 15h.</p>";
 </script>
 </body>
 </html>
