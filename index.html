@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#245b49">
 <title>Férias 2026/2027 — Paranapuã</title>
 <style>
+.mensagem-ferias {
+  color: var(--green2);
+  font-weight: bold;
+  font-size: 16px;
+  margin: 12px 0;
+}
 .banner-inicio {
   width: 100%;
   margin-bottom: 18px;
@@ -250,11 +256,15 @@ footer {
   </div>
 
   <div class="card highlight">
-    <h2>Temporada de Férias</h2>
-    <p>Um roteiro para aproveitar os dias de descanso, os encontros em família e os passeios pela região dos Grandes Lagos.</p>
-    <p><strong>Período:</strong> 23/12/2026 a 04/01/2027</p>
-    <p><strong>Hospedagem:</strong> Paranapuã – SP</p>
-  </div>
+  <h2>Temporada de Férias</h2>
+
+  <p>Um roteiro para aproveitar os dias de descanso, os encontros em família e os passeios pela região dos Grandes Lagos.</p>
+
+  <p id="mensagem-ferias" class="mensagem-ferias"></p>
+
+  <p><strong>Período:</strong> 23/12/2026 a 04/01/2027</p>
+  <p><strong>Hospedagem:</strong> Paranapuã – SP</p>
+</div>
   <div class="card">
     <h3>Resumo da viagem</h3>
     <p>24/12 · Viagem de ida</p>
@@ -524,6 +534,25 @@ const info=document.getElementById("returnInfo");
 info.innerHTML=
  "<p><strong>Retorno confirmado para 04/01/2027:</strong> " +
  "saída de Paranapuã às 07h, com chegada estimada em casa às 15h.</p>";
+// Mensagem automática da temporada de férias
+const hoje = new Date();
+hoje.setHours(0, 0, 0, 0);
+
+const inicioFerias = new Date(2026, 11, 23);
+const fimFerias = new Date(2027, 0, 4);
+
+const mensagemFerias = document.getElementById("mensagem-ferias");
+
+if (hoje < inicioFerias) {
+  mensagemFerias.textContent =
+    "Sua temporada de férias está chegando!";
+} else if (hoje <= fimFerias) {
+  mensagemFerias.textContent =
+    "Você está aproveitando sua temporada de férias!";
+} else {
+  mensagemFerias.textContent =
+    "Temporada de férias concluída! Que venham as próximas recordações!";
+}
 </script>
 </body>
 </html>
