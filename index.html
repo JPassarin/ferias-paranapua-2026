@@ -301,6 +301,37 @@ footer {
   .tour-card img {
     aspect-ratio: 4 / 3;
   }
+.roteiro-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.roteiro-item input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.roteiro-date {
+  font-weight: bold;
+  min-width: 88px;
+  color: #555;
+}
+
+.roteiro-description {
+  flex: 1;
+}
+
+.roteiro-item:has(input:checked) .roteiro-description {
+  text-decoration: line-through;
+  opacity: 0.55;
 }
 </style>
 </head>
@@ -312,6 +343,7 @@ footer {
 
 <nav>
   <button class="active" data-tab="inicio">Início</button>
+  <button data-tab="roteiro">Roteiro</button>
   <button data-tab="programacao">Programação</button>
   <button data-tab="passeios">Passeios</button>
   <button data-tab="informacoes">Informações</button>
@@ -350,6 +382,17 @@ footer {
   </div>
 </section>
 
+<section id="roteiro">
+  <div class="card highlight">
+    <h2>Nosso Roteiro</h2>
+    <p>
+      Cada dia é uma nova oportunidade de viver,
+      aproveitar e construir boas lembranças juntos!
+    </p>
+  </div>
+  <div id="roteiroDays"></div>
+</section>  
+  
 <section id="programacao">
   <h2>Programação dia a dia</h2>
   <p class="small">Marque cada atividade conforme for realizando.</p>
@@ -486,17 +529,18 @@ footer {
 <script>
 const days = [
  {date:"23/12/2026",title:"Quarta-feira · Último dia de trabalho",items:[
-  ["Durante o dia","Último dia de trabalho."],
-  ["À noite","Organizar malas e preparar a viagem."]
+  ["Manhã","Último dia de trabalho."],
+  ["Tarde","Organizar malas e preparar a viagem."]
+  ["Noite","Descansar e preparar a viagem."],
  ]},
  {date:"24/12/2026",title:"Quinta-feira · Viagem e Natal",items:[
-  ["06h","Saída para Paranapuã."],
-  ["14h","Chegada estimada e acomodação."],
+  ["03h","Pegar a estrada - saída para Paranapuã."],
+  ["12h","Chegada estimada e acomodação."],
   ["Tarde","Descanso e organização."],
-  ["20h","Ceia de Natal - Casa da Ju e Nando."]
+  ["20h","Ceia de Natal - Casa da Tia Ju e Tio Nando."]
  ]},
  {date:"25/12/2026",title:"Sexta-feira · Natal",items:[
-  ["Dia inteiro","Almoço de Natal e confraternização."]
+  ["Dia inteiro","Confraternização de Natal."]
  ]},
  {date:"26/12/2026",title:"Sábado · Náutico",items:[
   ["Dia inteiro","Dia reservado para o Náutico."]
@@ -507,20 +551,20 @@ const days = [
   ["Tarde","Aproveitar a paisagem e os momentos de descanso."],
   ["Noite","Retorno para Paranapuã."]
  ]},
- {date:"28/12/2026",title:"Segunda-feira · Votuporanga e Fernandópolis",items:[
-  ["08h","Saída para Votuporanga."],
-  ["Primeiro passeio","Visita à loja HAVAN em Votuporanga."],
-  ["Depois","Retorno passando em Fernandópolis."],
-  ["Tarde","Passeio e compras no Shopping Center de Fernandópolis."],
-  ["Final do dia","Retorno para Paranapuã."]
- ]},
- {date:"29/12/2026",title:"Terça-feira · Jales",items:[
+ {date:"28/12/2026",title:"Segunda-feira · Jales",items:[
   ["12h","Almoço."],
   ["13h15","Saída para Jales."],
   ["14h–15h30","Visita ao Bosque Municipal."],
   ["16h–17h30","Passeio pela Praça Euphly Jalles."],
   ["18h–19h30","Lanche em Jales."],
   ["22h","Retorno para Paranapuã."]
+ ]},
+ {date:"29/12/2026",title:"Terça-feira · Votuporanga e Fernandópolis",items:[
+  ["08h","Saída para Votuporanga."],
+  ["Primeiro passeio","Visita à loja HAVAN em Votuporanga."],
+  ["Depois","Retorno passando em Fernandópolis."],
+  ["Tarde","Passeio e compras no Shopping Center de Fernandópolis."],
+  ["Final do dia","Retorno para Paranapuã."]
  ]},
  {date:"30/12/2026",title:"Quarta-feira · Náutico",items:[
   ["Dia inteiro","Dia reservado para o Náutico."]
@@ -552,6 +596,44 @@ const days = [
   ["15h","Chegada estimada em casa."]
  ]}
 ];
+// ROTEIRO GERAL
+function renderRoteiro() {
+  const roteiroEl = document.getElementById("roteiroDays");
+
+  roteiroEl.innerHTML = "";
+
+  days.forEach(day => {
+    const linha = document.createElement("label");
+    linha.className = "roteiro-item";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    const key = `roteiro-${day.date}`;
+
+    checkbox.checked = localStorage.getItem(key) === "true";
+
+    checkbox.addEventListener("change", () => {
+      localStorage.setItem(key, checkbox.checked);
+    });
+
+    const data = document.createElement("span");
+    data.className = "roteiro-date";
+    data.textContent = day.date.split("-").reverse().join("/");
+
+    const descricao = document.createElement("span");
+    descricao.className = "roteiro-description";
+    descricao.textContent = day.title.split(" · ").slice(1).join(" · ");
+
+    linha.appendChild(checkbox);
+    linha.appendChild(data);
+    linha.appendChild(descricao);
+
+    roteiroEl.appendChild(linha);
+  });
+}
+
+renderRoteiro();
 // Montagem automática do Resumo da viagem
 const resumoEl = document.getElementById("resumo-viagem");
 
@@ -637,6 +719,7 @@ if (info) {
    "<p><strong>Retorno confirmado para 04/01/2027:</strong> " +
    "saída de Paranapuã às 07h, com chegada estimada em casa às 15h.</p>";
 }
+
 // Mensagem automática da temporada de férias
 const hoje = new Date();
 hoje.setHours(0, 0, 0, 0);
